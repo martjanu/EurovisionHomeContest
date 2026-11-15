@@ -23,7 +23,7 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <Notice>{t('common.demoBanner')}</Notice>
+      {state.backend === 'demo' ? <Notice>{t('common.demoBanner')}</Notice> : null}
 
       <Card>
         <AppText variant="caption" color={colors.textMuted}>
@@ -33,11 +33,13 @@ export default function HomeScreen() {
           <>
             <View style={styles.cardHeader}>
               <AppText variant="heading">{t(`shows.${nextShow.id}`)}</AppText>
-              <Chip
-                icon={Clock}
-                color={colors.secondary}
-                label={formatTimeLeft(new Date(nextShow.locksAt).getTime() - now, t)}
-              />
+              {nextShow.locksAt ? (
+                <Chip
+                  icon={Clock}
+                  color={colors.secondary}
+                  label={formatTimeLeft(new Date(nextShow.locksAt).getTime() - now, t)}
+                />
+              ) : null}
             </View>
             {waitingForFinalists ? (
               <Notice>{t('final.waiting')}</Notice>

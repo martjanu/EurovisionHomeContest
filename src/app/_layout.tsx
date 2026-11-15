@@ -3,6 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { ErrorBanner } from '@/components/error-banner';
 import { hydrate, useAppState } from '@/data/store';
 import { useLanguage } from '@/hooks/use-language';
 import i18n from '@/i18n';
@@ -69,6 +70,7 @@ export default function RootLayout() {
           <Stack.Screen name="admin/[show]" />
         </Stack.Protected>
       </Stack>
+      <ErrorBanner />
     </ThemeProvider>
   );
 }

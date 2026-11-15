@@ -2,7 +2,7 @@
 
 Eurovizijos spėjimų žaidimas draugų kompanijoms. Mobili programėlė: pirma Google Play, vėliau App Store.
 
-Būsena: sutarta su autoriumi 2026-11-15. Programėlė veikia demonstraciniu režimu (duomenys įrenginyje); Supabase serveris ir tikri prisijungimai dar neprijungti.
+Būsena: sutarta su autoriumi 2026-11-15. Programėlė prijungta prie Supabase ir veikia su svečio paskyromis; Google, Apple, Facebook ir el. pašto prisijungimai dar neįjungti.
 
 ## Technologijos
 

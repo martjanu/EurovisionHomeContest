@@ -15,7 +15,8 @@ export function formatTimeLeft(ms: number, t: Translate): string {
 }
 
 /** Local time as "YYYY-MM-DD HH:mm", the format the administrator types lock times in. */
-export function formatLocalDateTime(iso: string): string {
+export function formatLocalDateTime(iso: string | null): string {
+  if (!iso) return '';
   const date = new Date(iso);
   const pad = (value: number) => String(value).padStart(2, '0');
   return (

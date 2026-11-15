@@ -10,7 +10,7 @@ Built with Expo (React Native) and TypeScript for Android and iOS from one codeb
   <img src="docs/screenshots/room.jpg" alt="Room screen with members and invite code" width="240" />
 </p>
 
-> **Status:** the app runs in demo mode. Data lives on the device and the other players are sample opponents. The Supabase backend and real sign-in are the next milestone, see [Roadmap](#roadmap).
+> **Status:** the app works end to end against Supabase with guest accounts. Sign-in with Google, Apple, Facebook and email is the next milestone, see [Roadmap](#roadmap). Without a Supabase project it falls back to a local demo with sample opponents.
 
 ## How the game works
 
@@ -27,7 +27,7 @@ Predictions lock when voting closes, and other players' picks stay hidden until 
 - **Rooms.** Create a private room with an invite code or a public one anyone can join. The host can remove members.
 - **Leaderboards.** One per room, plus a global one across all players.
 - **Predictions.** Tap-to-pick for semi-finals, an ordered top 10 and a bottom 3 for the final.
-- **Administration.** One account enters the official results as a draft and publishes them to everyone at once; scores and leaderboards update from that single source.
+- **Administration.** One account manages the line-up, enters the official results as a draft and publishes them to everyone at once; scores and leaderboards update from that single source.
 - **Two languages.** Lithuanian and English, following the device language with a manual switch.
 - **One dark design.** A three-colour palette where each colour has a single job, compact rows, and touch targets of at least 48 pt.
 
@@ -38,7 +38,7 @@ Predictions lock when voting closes, and other players' picks stay hidden until 
 - i18next for translations
 - Jest for the scoring rules, and database tests that run the SQL migrations in an in-process Postgres (PGlite)
 - ESLint and GitHub Actions for checks on every push
-- Supabase (Postgres, Auth, Realtime) for the backend: the schema is written and tested, the app is not connected to it yet
+- Supabase (Postgres, Auth, Realtime) for the backend, with scores computed in the database
 
 ## Project structure
 
@@ -46,7 +46,7 @@ Predictions lock when voting closes, and other players' picks stay hidden until 
 src/
   app/          Screens (Expo Router). Tabs, prediction, rooms, administration.
   components/   Shared UI primitives and game components.
-  data/         Backend boundary. Currently a local demo store with async actions.
+  data/         Backend boundary: one interface, a Supabase implementation and a local demo one.
   domain/       Pure game logic: types, scoring, countries, time. No React, no storage.
   i18n/         Lithuanian and English strings.
   theme.ts      Colours, spacing and type sizes.
@@ -58,7 +58,7 @@ Two choices shape the code:
 
 - **Scoring is pure and tested.** Everything that decides points lives in `src/domain/scoring.ts` with unit tests, so the same rules can be mirrored in the database later and checked against the same cases.
 - **The database enforces the rules.** Predictions are written only through functions that check the lock time, other players' picks are unreadable until a show locks, and only the administrator can publish results. The tests in `supabase/tests` prove each of these.
-- **Screens never talk to storage directly.** They call async functions in `src/data/`. Replacing the demo store with Supabase means reimplementing those functions, not touching the screens.
+- **Screens never talk to storage directly.** They call async functions in `src/data/`, which has one `Backend` interface with two implementations. Connecting Supabase did not change a single screen's data access.
 
 ## Getting started
 
@@ -74,7 +74,9 @@ npm run web
 
 To run it on a phone, use `npm start` and scan the QR code with Expo Go.
 
-To try the administrator flow in demo mode, open **Profile** and turn on **Demo: administrator rights**.
+With no configuration the app starts in demo mode; to try the administrator flow there, open **Profile** and turn on **Demo: administrator rights**.
+
+To use a real backend, create a Supabase project, apply the migration as described in [supabase/README.md](supabase/README.md), turn on anonymous sign-ins, and copy `.env.example` to `.env` with the project URL and publishable key.
 
 ## Checks
 
@@ -97,7 +99,7 @@ npm run test:db
 ## Roadmap
 
 - [x] Database: schema, row-level security, scoring in SQL, with tests
-- [ ] Connect the app to Supabase in place of the demo store
+- [x] App connected to Supabase, with realtime updates and guest accounts
 - [ ] Sign-in with Google, Apple, Facebook and email
 - [ ] Push notification when results are published
 - [ ] Country flags as images (emoji flags do not render on every platform)

@@ -11,7 +11,7 @@ export const ME_ID = 'me';
 const HOUR = 60 * 60 * 1000;
 
 export type DemoData = {
-  bots: Profile[];
+  players: Profile[];
   shows: Record<ShowId, Show>;
   results: Results;
   drafts: Results;
@@ -27,7 +27,7 @@ export function createSeed(now: number): DemoData {
   }));
 
   return {
-    bots,
+    players: bots,
     shows: {
       sf1: {
         id: 'sf1',

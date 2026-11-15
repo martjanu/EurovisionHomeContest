@@ -21,7 +21,7 @@ Run typecheck, lint and tests before calling a change done.
 
 - `src/app/` – Expo Router screens only. `(tabs)/` holds the four tabs; `predict/`, `player/`, `rooms/`, `admin/` are pushed on top. Auth and admin gating is in `src/app/_layout.tsx` via `Stack.Protected`.
 - `src/domain/` – pure logic with no React or storage: types, scoring, countries, time formatting. Scoring changes need a test in `src/domain/__tests__/`.
-- `src/data/` – the backend boundary. `store.ts` is currently a local demo backend (AsyncStorage) with async actions; the Supabase implementation must keep the same function signatures so screens stay untouched.
+- `src/data/` – the backend boundary. `state.ts` holds the shared `AppState`, selectors and the `Backend` interface; `supabase.ts` and `demo.ts` implement it; `store.ts` picks one (Supabase when `.env` has the project URL and key) and is the only module screens import. A new action goes into the interface and both backends.
 - `src/components/` – shared UI. `ui.tsx` has the primitives (`Screen`, `Row`, `Button`, `Chip`, `TextField`).
 - `supabase/` – migrations and their tests. `score_semi`/`score_final` in SQL mirror `src/domain/scoring.ts`; change both together and keep the shared test cases in step.
 - `src/i18n/` – `lt.ts` is the source of truth for keys, `en.ts` must match its type.

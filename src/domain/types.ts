@@ -4,8 +4,8 @@ export type CountryCode = string;
 export type SemiShow = {
   id: 'sf1' | 'sf2';
   kind: 'semi';
-  /** ISO timestamp after which predictions are closed. */
-  locksAt: string;
+  /** ISO timestamp after which predictions are closed; null while it is not scheduled. */
+  locksAt: string | null;
   entries: CountryCode[];
   /** How many countries are eliminated, which is also how many a player must pick. */
   eliminatedCount: number;
@@ -15,7 +15,7 @@ export type SemiShow = {
 export type FinalShow = {
   id: 'final';
   kind: 'final';
-  locksAt: string;
+  locksAt: string | null;
   /** Auto-qualifiers plus semi-final qualifiers, filled in as semi-final results are published. */
   entries: CountryCode[];
   resultsPublished: boolean;

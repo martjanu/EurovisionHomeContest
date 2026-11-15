@@ -73,8 +73,9 @@ export default function PredictScreen() {
   );
 }
 
-function TimeLeft({ locksAt, now }: { locksAt: string; now: number }) {
+function TimeLeft({ locksAt, now }: { locksAt: string | null; now: number }) {
   const { t } = useTranslation();
+  if (!locksAt) return null;
   return (
     <Chip
       icon={Clock}

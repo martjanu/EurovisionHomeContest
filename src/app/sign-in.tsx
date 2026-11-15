@@ -5,11 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText, Button, Notice, TextField } from '@/components/ui';
-import { signIn } from '@/data/store';
+import { signIn, useAppState } from '@/data/store';
 import { colors, spacing } from '@/theme';
 
 export default function SignInScreen() {
   const { t } = useTranslation();
+  const { backend } = useAppState();
   const [name, setName] = useState('');
   const [error, setError] = useState(false);
 
@@ -46,8 +47,12 @@ export default function SignInScreen() {
           maxLength={24}
         />
         {error ? <Notice tone="error">{t('signIn.nameRequired')}</Notice> : null}
-        <Button label={t('signIn.continueDemo')} icon={ArrowRight} onPress={submit} />
-        <Notice>{t('signIn.providersNote')}</Notice>
+        <Button
+          label={backend === 'demo' ? t('signIn.continueDemo') : t('signIn.continueGuest')}
+          icon={ArrowRight}
+          onPress={submit}
+        />
+        <Notice>{backend === 'demo' ? t('signIn.providersNote') : t('signIn.guestNote')}</Notice>
       </View>
     </SafeAreaView>
   );

@@ -57,16 +57,24 @@ export function scorePlayer(predictions: Predictions, results: Results): PlayerS
   };
 }
 
-/** Sorted by total points; equal totals share a rank (1, 2, 2, 4). */
+const NO_SCORE: PlayerScore = { total: 0, goldenCount: 0, byShow: {} };
+
+/**
+ * Sorted by total points; equal totals share a rank (1, 2, 2, 4).
+ * When the server has already computed `scores`, those are used instead of scoring predictions here.
+ */
 export function buildLeaderboard(
   players: Profile[],
   predictionsByPlayer: Record<string, Predictions | undefined>,
   results: Results,
+  scores?: Record<string, PlayerScore | undefined>,
 ): LeaderboardRow[] {
   const scored = players
     .map((profile) => ({
       profile,
-      score: scorePlayer(predictionsByPlayer[profile.id] ?? {}, results),
+      score: scores
+        ? (scores[profile.id] ?? NO_SCORE)
+        : scorePlayer(predictionsByPlayer[profile.id] ?? {}, results),
     }))
     .sort((a, b) => b.score.total - a.score.total || a.profile.name.localeCompare(b.profile.name));
 

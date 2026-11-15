@@ -1,9 +1,10 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FinalPredictionView, SemiPredictionView } from '@/components/prediction-view';
 import { Notice, Screen, SectionTitle } from '@/components/ui';
-import { allPlayers, isLocked, useAppState } from '@/data/store';
+import { allPlayers, isLocked, loadPlayer, useAppState } from '@/data/store';
 import { useNow } from '@/hooks/use-now';
 
 const SHOW_ORDER = ['sf1', 'sf2', 'final'] as const;
@@ -14,6 +15,10 @@ export default function PlayerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const state = useAppState();
   const now = useNow();
+
+  useEffect(() => {
+    if (id) loadPlayer(id);
+  }, [id]);
 
   const player = allPlayers(state).find((candidate) => candidate.id === id);
   if (!player) return null;

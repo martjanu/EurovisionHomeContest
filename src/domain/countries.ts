@@ -46,6 +46,8 @@ const names: Record<CountryCode, Record<Language, string>> = {
   UA: { lt: 'Ukraina', en: 'Ukraine' },
 };
 
+export const countryCodes: CountryCode[] = Object.keys(names);
+
 export function countryName(code: CountryCode, language: Language): string {
   return names[code]?.[language] ?? code;
 }
