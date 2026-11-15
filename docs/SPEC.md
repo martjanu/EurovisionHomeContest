@@ -2,14 +2,14 @@
 
 Eurovizijos spėjimų žaidimas draugų kompanijoms. Mobili programėlė: pirma Google Play, vėliau App Store.
 
-Būsena: sutarta su autoriumi 2026-11-15. Programėlė prijungta prie Supabase ir veikia su svečio paskyromis; Google, Apple, Facebook ir el. pašto prisijungimai dar neįjungti.
+Būsena: sutarta su autoriumi 2026-11-15. Programėlė prijungta prie Supabase, veikia prisijungimas per Google ir svečio paskyros; Apple ir el. pašto prisijungimai dar neįjungti.
 
 ## Technologijos
 
 - **Klientas:** Expo (React Native, TypeScript), vienas kodas Android ir iOS.
 - **Backendas:** Supabase (Postgres, Auth, Realtime).
 - **Kalbos:** lietuvių ir anglų nuo pirmos versijos.
-- **Prisijungimas:** Google, Apple, Facebook, el. paštas.
+- **Prisijungimas:** Google ir svečio paskyra veikia; Apple ir el. paštas planuojami. Facebook atsisakyta.
 - **Pinigai:** nėra. Žaidžiama tik dėl taškų, be įnašų ir prizų.
 
 ## Žaidimo taisyklės
@@ -115,6 +115,5 @@ Apatinė juosta: Pradžia, Spėjimai, Lentelė, Profilis.
 
 - **Pavadinimas.** „Eurovision“ yra EBU prekės ženklas, jo negalima naudoti pavadinime ir logotipe. Reikia savo pavadinimo.
 - **Lygiosios.** Auksinis taškas yra tik +1, todėl atskiro lygiųjų sprendimo nėra. Kol kas vienodai surinkę dalijasi vietą.
-- **Facebook prisijungimas.** Reikia Meta programėlės peržiūros, gali užtrukti.
 - **Apple prisijungimas.** Privalomas iOS versijoje, nes siūlomi kiti socialiniai prisijungimai.
 - **Paskyros trynimas.** Abi parduotuvės reikalauja, kad naudotojas galėtų ištrinti paskyrą iš programėlės.

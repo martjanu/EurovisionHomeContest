@@ -10,7 +10,7 @@ Built with Expo (React Native) and TypeScript for Android and iOS from one codeb
   <img src="docs/screenshots/room.jpg" alt="Room screen with members and invite code" width="240" />
 </p>
 
-> **Status:** the app works end to end against Supabase with guest accounts. Sign-in with Google, Apple, Facebook and email is the next milestone, see [Roadmap](#roadmap). Without a Supabase project it falls back to a local demo with sample opponents.
+> **Status:** the app works end to end against Supabase with Google sign-in and guest accounts. Apple and email sign-in and the store release are next, see [Roadmap](#roadmap). Without a Supabase project it falls back to a local demo with sample opponents.
 
 ## How the game works
 
@@ -76,7 +76,7 @@ To run it on a phone, use `npm start` and scan the QR code with Expo Go.
 
 With no configuration the app starts in demo mode; to try the administrator flow there, open **Profile** and turn on **Demo: administrator rights**.
 
-To use a real backend, create a Supabase project, apply the migration as described in [supabase/README.md](supabase/README.md), turn on anonymous sign-ins, and copy `.env.example` to `.env` with the project URL and publishable key.
+To use a real backend, create a Supabase project, apply the migration as described in [supabase/README.md](supabase/README.md), turn on anonymous sign-ins and the Google provider, and copy `.env.example` to `.env` with the project URL and publishable key.
 
 ## Checks
 
@@ -100,7 +100,8 @@ npm run test:db
 
 - [x] Database: schema, row-level security, scoring in SQL, with tests
 - [x] App connected to Supabase, with realtime updates and guest accounts
-- [ ] Sign-in with Google, Apple, Facebook and email
+- [x] Sign-in with Google (web flow verified; the native flow still needs a device test)
+- [ ] Sign-in with Apple and email
 - [ ] Push notification when results are published
 - [ ] Country flags as images (emoji flags do not render on every platform)
 - [ ] Google Play release, then App Store
