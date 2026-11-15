@@ -20,6 +20,7 @@ export const en: Translations = {
     continueGuest: 'Continue as guest',
     guestNote: 'A guest account lives on this device only. Signing out loses it.',
     google: 'Continue with Google',
+    or: 'or',
     apple: 'Continue with Apple',
     facebook: 'Continue with Facebook',
     email: 'Continue with email',

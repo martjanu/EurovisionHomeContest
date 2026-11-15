@@ -27,6 +27,7 @@ function guarded<Args extends unknown[], Result>(
 
 export const hydrate = guarded(backend.init, undefined);
 export const signIn = guarded(backend.signIn, undefined);
+export const signInWithGoogle = guarded(backend.signInWithGoogle, undefined);
 export const signOut = guarded(backend.signOut, undefined);
 export const deleteAccount = guarded(backend.deleteAccount, undefined);
 export const setName = guarded(backend.setName, undefined);

@@ -65,6 +65,10 @@ export const demoBackend: Backend = {
     update({ me: { id: ME_ID, name, isAdmin: false } });
   },
 
+  async signInWithGoogle() {
+    // The demo has no accounts.
+  },
+
   async signOut() {
     update({ me: null });
   },

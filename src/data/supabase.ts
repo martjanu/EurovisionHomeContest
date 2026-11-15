@@ -2,7 +2,9 @@ import 'expo-sqlite/localStorage/install';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { AppState as NativeAppState } from 'react-native';
+import * as Linking from 'expo-linking';
+import * as WebBrowser from 'expo-web-browser';
+import { AppState as NativeAppState, Platform } from 'react-native';
 
 import type { Language } from '@/domain/countries';
 import type { PlayerScore, Predictions, Profile, Results, Room, Show, ShowId } from '@/domain/types';
@@ -25,7 +27,8 @@ function db(): SupabaseClient {
         storage: localStorage,
         autoRefreshToken: true,
         persistSession: true,
-        detectSessionInUrl: false,
+        // On web the provider redirects back to the page with the session in the URL.
+        detectSessionInUrl: Platform.OS === 'web',
       },
     });
   }
@@ -188,6 +191,10 @@ export const supabaseBackend: Backend = {
       }
     });
     watchChanges();
+    // Covers the return from a provider redirect on web and sign-outs from elsewhere.
+    db().auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') refreshSoon();
+    });
     try {
       await refresh();
     } finally {
@@ -199,6 +206,37 @@ export const supabaseBackend: Backend = {
   // Guest sign-in: a real account with no email or password. Other providers can be linked to it later.
   async signIn(name) {
     unwrap(await db().auth.signInAnonymously({ options: { data: { name } } }));
+    await refresh();
+  },
+
+  async signInWithGoogle() {
+    if (Platform.OS === 'web') {
+      // Full-page redirect; the session is picked up from the URL when the page loads again.
+      const { error } = await db().auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin },
+      });
+      if (error) throw new Error(error.message);
+      return;
+    }
+
+    const redirectTo = Linking.createURL('auth');
+    const { data, error } = await db().auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo, skipBrowserRedirect: true },
+    });
+    if (error) throw new Error(error.message);
+    const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+    if (result.type !== 'success') return;
+
+    // The provider returns the tokens in the URL fragment.
+    const params = new URLSearchParams(result.url.split('#')[1] ?? '');
+    const accessToken = params.get('access_token');
+    const refreshToken = params.get('refresh_token');
+    if (!accessToken || !refreshToken) {
+      throw new Error(params.get('error_description') ?? 'Sign-in did not complete');
+    }
+    unwrap(await db().auth.setSession({ access_token: accessToken, refresh_token: refreshToken }));
     await refresh();
   },
 

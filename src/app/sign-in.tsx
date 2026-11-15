@@ -1,11 +1,11 @@
-import { ArrowRight, Trophy } from 'lucide-react-native';
+import { ArrowRight, LogIn, Trophy } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText, Button, Notice, TextField } from '@/components/ui';
-import { signIn, useAppState } from '@/data/store';
+import { signIn, signInWithGoogle, useAppState } from '@/data/store';
 import { colors, spacing } from '@/theme';
 
 export default function SignInScreen() {
@@ -34,6 +34,14 @@ export default function SignInScreen() {
       </View>
 
       <View style={styles.form}>
+        {backend === 'supabase' ? (
+          <>
+            <Button label={t('signIn.google')} icon={LogIn} onPress={signInWithGoogle} />
+            <AppText variant="caption" color={colors.textMuted} style={styles.or}>
+              {t('signIn.or')}
+            </AppText>
+          </>
+        ) : null}
         <TextField
           value={name}
           onChangeText={(text) => {
@@ -50,6 +58,7 @@ export default function SignInScreen() {
         <Button
           label={backend === 'demo' ? t('signIn.continueDemo') : t('signIn.continueGuest')}
           icon={ArrowRight}
+          variant={backend === 'demo' ? 'primary' : 'outline'}
           onPress={submit}
         />
         <Notice>{backend === 'demo' ? t('signIn.providersNote') : t('signIn.guestNote')}</Notice>
@@ -77,4 +86,5 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   form: { gap: spacing.md },
+  or: { textAlign: 'center' },
 });

@@ -18,6 +18,7 @@ export const lt = {
     continueGuest: 'Tęsti kaip svečias',
     guestNote: 'Svečio paskyra galioja tik šiame įrenginyje. Atsijungus ji prarandama.',
     google: 'Tęsti su Google',
+    or: 'arba',
     apple: 'Tęsti su Apple',
     facebook: 'Tęsti su Facebook',
     email: 'Tęsti su el. paštu',

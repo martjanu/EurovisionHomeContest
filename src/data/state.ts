@@ -44,6 +44,7 @@ export type AppState = {
 export type Backend = {
   init(): Promise<void>;
   signIn(name: string): Promise<void>;
+  signInWithGoogle(): Promise<void>;
   signOut(): Promise<void>;
   deleteAccount(): Promise<void>;
   setName(name: string): Promise<void>;
