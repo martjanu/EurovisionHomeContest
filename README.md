@@ -36,9 +36,9 @@ Predictions lock when voting closes, and other players' picks stay hidden until 
 - [Expo SDK 58](https://docs.expo.dev) with Expo Router (file-based navigation, protected routes)
 - React Native 0.88, React 19, TypeScript in strict mode
 - i18next for translations
-- Jest for the scoring rules
+- Jest for the scoring rules, and database tests that run the SQL migrations in an in-process Postgres (PGlite)
 - ESLint and GitHub Actions for checks on every push
-- Supabase (Postgres, Auth, Realtime) planned for the backend
+- Supabase (Postgres, Auth, Realtime) for the backend: the schema is written and tested, the app is not connected to it yet
 
 ## Project structure
 
@@ -50,12 +50,14 @@ src/
   domain/       Pure game logic: types, scoring, countries, time. No React, no storage.
   i18n/         Lithuanian and English strings.
   theme.ts      Colours, spacing and type sizes.
+supabase/       Database schema, row-level security and its tests.
 docs/SPEC.md    Product decisions and rules (in Lithuanian).
 ```
 
 Two choices shape the code:
 
 - **Scoring is pure and tested.** Everything that decides points lives in `src/domain/scoring.ts` with unit tests, so the same rules can be mirrored in the database later and checked against the same cases.
+- **The database enforces the rules.** Predictions are written only through functions that check the lock time, other players' picks are unreadable until a show locks, and only the administrator can publish results. The tests in `supabase/tests` prove each of these.
 - **Screens never talk to storage directly.** They call async functions in `src/data/`. Replacing the demo store with Supabase means reimplementing those functions, not touching the screens.
 
 ## Getting started
@@ -88,9 +90,14 @@ npm run lint
 npm test
 ```
 
+```bash
+npm run test:db
+```
+
 ## Roadmap
 
-- [ ] Supabase backend: schema, row-level security, scoring in SQL
+- [x] Database: schema, row-level security, scoring in SQL, with tests
+- [ ] Connect the app to Supabase in place of the demo store
 - [ ] Sign-in with Google, Apple, Facebook and email
 - [ ] Push notification when results are published
 - [ ] Country flags as images (emoji flags do not render on every platform)
